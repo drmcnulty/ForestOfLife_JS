@@ -1,6 +1,6 @@
 # ForestOfLife (JavaScript / static-site port)
 
-A **front-end-only** JavaScript port of the Python/pygame [ForestOfLife](../ForestOfLife)
+A **front-end-only** JavaScript port of the Python/pygame [ForestOfLife](https://github.com/drmcnulty/ForestOfLife)
 project. It is a Conway's-Game-of-Life-style forest simulation on a **hexagonal
 grid**. Each hexagonal tile is `grass`, `tree`, `dead tree`, `fire` or `ash`, and
 every tile changes state according to its six neighbours and the number of turns
