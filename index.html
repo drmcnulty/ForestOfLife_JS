@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForestOfLife</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- ============================ SETUP ============================ -->
+    <section id="setup-view" class="view">
+      <header class="masthead">
+        <h1>ForestOfLife</h1>
+        <p class="subtitle">A Conway-style forest simulation on a hexagonal grid</p>
+      </header>
+
+      <div class="setup-grid">
+        <!-- Settings panel -->
+        <section class="panel settings">
+          <h2>Simulation settings</h2>
+
+          <div class="control">
+            <label for="tile-slider"><span class="step">1.</span> Tile count (rings radiating from the centre)</label>
+            <output id="tile-value"></output>
+            <input type="range" id="tile-slider" min="0" max="200" step="1" value="3" />
+          </div>
+
+          <div class="control">
+            <label for="tree-slider"><span class="step">2.</span> Initial number of trees</label>
+            <output id="tree-value"></output>
+            <input type="range" id="tree-slider" min="1" max="37" step="1" value="9" />
+          </div>
+
+          <div class="control">
+            <label for="lifespan-slider"><span class="step">3.</span> Tree lifespan</label>
+            <output id="lifespan-value"></output>
+            <input type="range" id="lifespan-slider" min="2" max="60" step="1" value="12" />
+          </div>
+
+          <div class="control">
+            <label for="dead-slider"><span class="step">4.</span> Dead tree lifespan</label>
+            <output id="dead-value"></output>
+            <input type="range" id="dead-slider" min="2" max="60" step="1" value="8" />
+          </div>
+
+          <div class="control">
+            <label for="ash-slider"><span class="step">5.</span> Ash lifespan</label>
+            <output id="ash-value"></output>
+            <input type="range" id="ash-slider" min="1" max="60" step="1" value="3" />
+          </div>
+
+          <div class="control">
+            <label for="fire-slider"><span class="step">6.</span> Fire chance (per tile, per turn)</label>
+            <output id="fire-value"></output>
+            <input type="range" id="fire-slider" min="1" max="100" step="1" value="50" />
+          </div>
+
+          <button id="start-button" class="btn primary big">Start</button>
+        </section>
+
+        <!-- Preview + rules panel -->
+        <section class="panel preview">
+          <h2>Grid preview</h2>
+          <div class="preview-wrap">
+            <canvas id="preview-canvas" width="336" height="262"></canvas>
+          </div>
+          <h3>Transition rules</h3>
+          <ul id="rules-list" class="rules"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ========================= SIMULATION ========================= -->
+    <section id="sim-view" class="view hidden">
+      <div class="hud">
+        <div class="turn">Turn <span id="hud-turn">0</span></div>
+        <div id="hud-counts" class="counts"></div>
+      </div>
+
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="sim-canvas"></canvas>
+        <div id="paused-badge" class="paused-badge hidden">PAUSED</div>
+      </div>
+
+      <div class="controls">
+        <div class="control speed">
+          <label for="speed-slider">Simulation speed</label>
+          <output id="speed-value"></output>
+          <input type="range" id="speed-slider" min="0" max="100" step="1" value="23" />
+        </div>
+        <button id="pause-button" class="btn">Pause</button>
+        <button id="end-button" class="btn danger">End Simulation</button>
+        <button id="setup-button" class="btn">Setup</button>
+      </div>
+
+      <div id="status-line" class="status">Hover a tile for details.   Space = pause/resume,   Esc = back to setup.</div>
+
+      <!-- End-of-run overlay -->
+      <div id="end-overlay" class="overlay hidden">
+        <div class="end-panel">
+          <h2>Simulation complete</h2>
+          <p id="end-reason" class="end-reason"></p>
+          <p id="end-summary" class="end-summary"></p>
+          <ul id="end-counts" class="counts-list"></ul>
+          <div class="end-actions">
+            <button id="again-button" class="btn primary">Run Again</button>
+            <button id="back-button" class="btn">Back to Setup</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="src/config.js"></script>
+  <script src="src/random.js"></script>
+  <script src="src/hexgrid.js"></script>
+  <script src="src/simulation.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/renderer_icons.js"></script>
+  <script src="src/app.js"></script>
+  <script src="src/app2.js"></script>
+  <script src="src/app3.js"></script>
+  <script src="src/app4.js"></script>
+</body>
+</html>
