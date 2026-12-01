@@ -46,8 +46,8 @@ function makeEl(id) {
 const elements = {};
 // Defaults matching index.html inputs we care about.
 const defaults = {
-  "tile-slider": "3", "tree-slider": "9", "lifespan-slider": "12",
-  "dead-slider": "8", "ash-slider": "3", "fire-slider": "50", "speed-slider": "0",
+  "tile-slider": "25", "tree-slider": "101", "lifespan-slider": "12",
+  "dead-slider": "8", "ash-slider": "3", "fire-slider": "2", "speed-slider": "23",
 };
 
 global.window = {
@@ -80,6 +80,7 @@ for (const f of [
 }
 
 const FL = global.window.FL;
+const TS = FL.TileState;
 const app = FL.app;
 
 let errors = [];
@@ -89,6 +90,18 @@ function tryIt(name, fn) {
 
 // Boot happened during load (buildRules/syncSetup/preview). Now exercise:
 tryIt("startSimulation", () => app.startSimulation());
+
+// Verify the configured defaults are applied: 25 rings (1951 tiles),
+// exactly 101 initial trees, and a 0.02% fire chance.
+tryIt("defaults applied", () => {
+  const s = app.state.sim;
+  if (!s) throw new Error("no simulation started");
+  if (s.radius !== 25) throw new Error("expected radius 25, got " + s.radius);
+  if (s.tileCount !== 1951) throw new Error("expected 1951 tiles, got " + s.tileCount);
+  if (s.counts()[TS.TREE] !== 101) throw new Error("expected 101 trees, got " + s.counts()[TS.TREE]);
+  if (Math.abs(s.fireChance - 0.02) > 1e-9) throw new Error("expected fireChance 0.02, got " + s.fireChance);
+});
+
 tryIt("speed readout", () => app.updateSpeedReadout());
 
 // Pump a handful of frames through the real loop (advance turns).

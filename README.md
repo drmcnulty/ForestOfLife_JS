@@ -29,12 +29,12 @@ Six sliders (rendered as native DOM controls), then **Start**:
 
 | Slider | Range | Notes |
 | --- | --- | --- |
-| Tile count | 1, 7, 19, 37, … up to **120 601** (200 rings) | A hexagon of *r* rings holds `3·r·(r+1)+1` tiles. A live preview of the chosen grid is drawn on the right on a `<canvas>`. |
-| Initial number of trees | 1 … tile count | Randomly placed; the maximum follows the tile count. |
+| Tile count | 1, 7, 19, 37, … up to **120 601** (200 rings) | Default **25 rings (1 951 tiles)**. A hexagon of *r* rings holds `3·r·(r+1)+1` tiles. A live preview of the chosen grid is drawn on the right on a `<canvas>`. |
+| Initial number of trees | 1 … tile count | Default **101**. Randomly placed; the maximum follows the tile count. |
 | Tree lifespan | 2 … 60 turns | A tree becomes a dead tree once it has been alive this long. |
 | Dead tree lifespan | 2 … 60 turns | A dead tree decomposes back into grass once it has been dead this long. |
 | Ash lifespan | 1 … 60 turns | Ash is overgrown by grass once it has lingered this long. |
-| Fire chance | 0.01 … 1 % (default 0.5 %) | Per tile, per turn, the probability of spontaneously catching fire. |
+| Fire chance | 0.01 … 1 % (default **0.02 %**) | Per tile, per turn, the probability of spontaneously catching fire. |
 
 ### Simulation screen
 
